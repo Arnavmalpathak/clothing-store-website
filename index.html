@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Yuva | Exclusive Collections</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #111;
+            --accent-color: #e63946; /* A bold red for the urban vibe */
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent-color); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover { background-color: #c92a36; }
+
+        /* --- COLLECTIONS GRID --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0 auto;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            height: 350px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .in-stock {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #2a9d8f;
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info {
+            margin: 2rem 0;
+            color: #ccc;
+        }
+
+        .contact-info p { margin-bottom: 0.5rem; }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #666;
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; } /* Hide nav links on mobile for simplicity */
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Urban <span>Yuva</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#contact">Visit Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Define Your Style</h1>
+        <p>Exclusive streetwear and modern fashion for the urban youth. Browse our latest arrivals.</p>
+        <a href="#collections" class="cta-btn">View Collection</a>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="container" id="collections">
+        <div class="section-header">
+            <h2>Available Collections</h2>
+            <div class="divider"></div>
+            <p style="margin-top: 10px; color: #666;">All items are available in-store.</p>
+        </div>
+
+        <div class="collection-grid">
+            
+            <!-- Item 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Cotton Tee" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Men's Wear</div>
+                    <h3 class="product-name">Urban Graphic Tee</h3>
+                    <div class="product-price">₹899</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1551028919-ac6635f0e5c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jacket" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Outerwear</div>
+                    <h3 class="product-name">Midnight Bomber</h3>
+                    <div class="product-price">₹2,499</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Sneakers" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Footwear</div>
+                    <h3 class="product-name">Street Runners</h3>
+                    <div class="product-price">₹3,200</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Black Shirt" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Men's Wear</div>
+                    <h3 class="product-name">Essential Black Shirt</h3>
+                    <div class="product-price">₹1,199</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Dress" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Women's Wear</div>
+                    <h3 class="product-name">Summer Floral Dress</h3>
+                    <div class="product-price">₹1,899</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Sweater" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Winter Collection</div>
+                    <h3 class="product-name">Cozy Knit Sweater</h3>
+                    <div class="product-price">₹1,599</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jacket" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Outerwear</div>
+                    <h3 class="product-name">Denim Jacket</h3>
+                    <div class="product-price">₹2,100</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1550246140-51199809002c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Accessories" class="product-image">
+                <div class="product-details">
+                    <div class="product-category">Accessories</div>
+                    <h3 class="product-name">Urban Cap</h3>
+                    <div class="product-price">₹499</div>
+                    <span class="in-stock">✓ In Stock</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Urban Yuva</h3>
+            <p>Visit our store to try on your favorites.</p>
+            
+            <div class="contact-info">
+                <p>📍 Shop No. 12, City Center Mall, Main Road</p>
+                <p>📞 +91 98765 43210</p>
+                <p>✉️ hello@urbanyuva.com</p>
+                <p>⏰ Open Daily: 10 AM - 9 PM</p>
+            </div>
+
+            <a href="tel:+919876543210" class="cta-btn">Call to Enquire</a>
+            
+            <div class="copyright">
+                &copy; 2023 Urban Yuva. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
